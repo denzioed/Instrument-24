@@ -40,3 +40,13 @@ func _on_dial_small_mouse_entered() -> void:
 	small_hover = true
 func _on_dial_small_mouse_exited() -> void:
 	small_hover = false
+
+
+func _on_texture_button_pressed() -> void:
+	var temp = $TextureRect/CURRENT.text
+	var current = $TextureRect/STBY.text
+	$TextureRect/CURRENT.text = $TextureRect/STBY.text
+	$TextureRect/STBY.text = temp
+	var split_string = current.split(".")
+	first_part = int(split_string[0])
+	second_part = int(split_string[1])

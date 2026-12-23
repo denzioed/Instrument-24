@@ -6,10 +6,13 @@ extends Control
 signal obs_change
 var obs_hovering = false
 var OBS_OUT = 0
+var idx = -1
 var scales = {
 	"LOC":[0.35,0.5],
 	"VOR":[null,2]
 }
+func dme(dist):
+	$DMELabel.text = ("%.1f" % dist)+"DME"
 func deflect(deg,fix_type):
 	if fix_type != "VOR":
 		$Label.text = ""
@@ -41,7 +44,7 @@ func _process(delta: float) -> void:
 	if flag:
 		OBS_OUT %= 360
 		$RING.rotation = -deg_to_rad(OBS_OUT)
-		obs_change.emit(OBS_OUT)
+		obs_change.emit(OBS_OUT,idx)
 func _on_obs_mouse_entered() -> void:
 	obs_hovering = true
 

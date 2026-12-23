@@ -109,5 +109,13 @@ offset_right = 160.12004
 offset_bottom = 100.220024
 text = "TO"
 
+[node name="DMELabel" type="Label" parent="." unique_id=1282172347]
+layout_mode = 0
+offset_left = 113.63762
+offset_top = 122.08533
+offset_right = 169.63762
+offset_bottom = 145.08533
+text = "---DME"
+
 [connection signal="mouse_entered" from="OBS" to="." method="_on_obs_mouse_entered"]
 [connection signal="mouse_exited" from="OBS" to="." method="_on_obs_mouse_exited"]

@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://c70fjkomkdmgh"]
+
+[ext_resource type="Script" uid="uid://dr6dt34ab765j" path="res://HSI.gd" id="1_8br7g"]
+[ext_resource type="Texture2D" uid="uid://ceix7s0ugevwo" path="res://asset/hsi/HSI_GS_BACKGROUND.png" id="2_ftpce"]
+[ext_resource type="Texture2D" uid="uid://cy51xkxnb1osu" path="res://asset/hsi/HSI_GS_ARROWS.png" id="3_60ryv"]
+[ext_resource type="Texture2D" uid="uid://dh05bffg2pi08" path="res://asset/hsi/HSI_PIVOTABLE.png" id="4_tn33w"]
+[ext_resource type="Texture2D" uid="uid://din7o5omj4rf7" path="res://asset/hsi/HSI_CRS.png" id="5_60ryv"]
+[ext_resource type="Texture2D" uid="uid://bt7mkxc8mjbmp" path="res://asset/hsi/CRS_DEV.png" id="5_glt0p"]
+[ext_resource type="Texture2D" uid="uid://c1aaqsac46ofr" path="res://asset/plane_sprite.svg" id="6_gtfqm"]
+[ext_resource type="Texture2D" uid="uid://cyccldhy6egu8" path="res://asset/hsi/MARKERS.png" id="7_tn33w"]
+[ext_resource type="Texture2D" uid="uid://4jw6ambwv6dv" path="res://asset/CDI_OBS.svg" id="7_yemwi"]
+[ext_resource type="Texture2D" uid="uid://htv8k715rcbb" path="res://asset/hsi/flag.png" id="8_glt0p"]
+
+[node name="Hsi" type="Control" unique_id=1161057356]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 922.0
+offset_bottom = 712.0
+scale = Vector2(0.4, 0.4)
+script = ExtResource("1_8br7g")
+
+[node name="HSI" type="TextureRect" parent="." unique_id=1787315317]
+layout_mode = 0
+offset_right = 922.0
+offset_bottom = 712.0
+texture = ExtResource("2_ftpce")
+
+[node name="GS" type="TextureRect" parent="HSI" unique_id=189869856]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -406.5
+offset_top = -29.0
+offset_right = 406.5
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_60ryv")
+
+[node name="ROT" type="TextureRect" parent="HSI" unique_id=816763852]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -358.0
+offset_top = -358.0
+offset_right = 358.0
+offset_bottom = 358.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("4_tn33w")
+
+[node name="CRS" type="TextureRect" parent="HSI/ROT" unique_id=1632144628]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.5
+offset_top = -240.5
+offset_right = 28.5
+offset_bottom = 240.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("5_60ryv")
+
+[node name="LAT" type="TextureRect" parent="HSI/ROT/CRS" unique_id=1842380293]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.5
+offset_top = -148.5
+offset_right = 2.5
+offset_bottom = 129.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_glt0p")
+stretch_mode = 4
+
+[node name="FLAG" type="TextureRect" parent="HSI/ROT/CRS" unique_id=1796074798]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -45.00003
+offset_top = -177.0
+offset_right = 44.99997
+offset_bottom = 177.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("8_glt0p")
+
+[node name="MARKERS" type="TextureRect" parent="HSI/ROT/CRS" unique_id=1022464605]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -201.0
+offset_top = -25.5
+offset_right = 201.0
+offset_bottom = 25.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_tn33w")
+
+[node name="Plane" type="TextureRect" parent="HSI" unique_id=539986259]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -47.0
+offset_right = 38.0
+offset_bottom = 47.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_gtfqm")
+
+[node name="OBS" type="TextureRect" parent="HSI" unique_id=1922795500]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -357.6268
+offset_top = -381.51196
+offset_right = 358.37317
+offset_bottom = 334.48804
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.015, 1.015)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("7_yemwi")
+
+[node name="DMELabel" type="Label" parent="." unique_id=1477143563]
+layout_mode = 0
+offset_left = 684.01935
+offset_top = -7.833008
+offset_right = 740.01935
+offset_bottom = 15.166992
+scale = Vector2(2.5, 2.5)
+text = "---DME"
+
+[connection signal="mouse_entered" from="HSI/OBS" to="." method="_on_obs_mouse_entered"]
+[connection signal="mouse_exited" from="HSI/OBS" to="." method="_on_obs_mouse_exited"]

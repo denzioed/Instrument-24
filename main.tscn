@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bqktn2byv0abj" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://hed1403hqsyk" path="res://plane_sprite.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://c70fjkomkdmgh" path="res://HSI.tscn" id="3_yaehf"]
 [ext_resource type="Script" uid="uid://dbm70vsy0ayjd" path="res://camera_2d.gd" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://ctevdvk3n8vuv" path="res://CDI.tscn" id="4_074og"]
 [ext_resource type="Texture2D" uid="uid://dti3to62rustc" path="res://asset/maps.svg" id="4_lquwl"]
 [ext_resource type="Texture2D" uid="uid://dk81r2bbs8sgh" path="res://asset/tokyo_ground.svg" id="5_lquwl"]
 [ext_resource type="Texture2D" uid="uid://doe27kbi7y1y8" path="res://asset/enroutechart.svg" id="5_ycdy4"]
@@ -11,11 +13,16 @@
 [ext_resource type="Script" uid="uid://ct5q6s88a4vvj" path="res://GS.gd" id="11_dg77c"]
 [ext_resource type="Texture2D" uid="uid://di48glg8ngtra" path="res://asset/rockford_ground.svg" id="11_efxa6"]
 [ext_resource type="Script" uid="uid://do31iabif15bj" path="res://NAVAIDS/vor.gd" id="12_dg77c"]
+[ext_resource type="Script" uid="uid://jx1bcsd17svs" path="res://NAVAIDS/dme.gd" id="13_vivmo"]
+[ext_resource type="Script" uid="uid://bdo7xtwp0nbbk" path="res://NAVAIDS/loc.gd" id="13_w48qg"]
 [ext_resource type="Texture2D" uid="uid://bjfq1jinnm4kt" path="res://asset/perth_ground.svg" id="13_ycdy4"]
+[ext_resource type="Texture2D" uid="uid://bngln3cfsthrp" path="res://asset/Screenshot 2026-11-14 155258.png" id="15_vivmo"]
+[ext_resource type="Script" uid="uid://dp6m12d4kbcte" path="res://NAVAIDS/wpt.gd" id="16_2cqfq"]
 
 [node name="Node2D" type="Node2D" unique_id=1836387273]
 script = ExtResource("1_0xm2m")
 plane_sprite = ExtResource("2_h2yge")
+nav_displays_packed = Array[PackedScene]([ExtResource("4_074og"), ExtResource("3_yaehf")])
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=14718801]
 ignore_rotation = false
@@ -35,6 +42,11 @@ texture = ExtResource("4_lquwl")
 position = Vector2(7.7513313, 15.809479)
 scale = Vector2(0.11053996, 0.11856933)
 texture = ExtResource("5_ycdy4")
+
+[node name="Screenshot20261114155258" type="Sprite2D" parent="." unique_id=1351633532]
+position = Vector2(-3.7998972, 14.924468)
+scale = Vector2(2.13, 2.13)
+texture = ExtResource("15_vivmo")
 
 [node name="tokyo_ground" type="Sprite2D" parent="." unique_id=639406485]
 scale = Vector2(0.1, 0.1)
@@ -141,10 +153,14 @@ script = ExtResource("12_dg77c")
 metadata/_custom_type_script = "uid://do31iabif15bj"
 
 [node name="GVK" type="Node2D" parent="NAVAIDS" unique_id=1018038780]
-position = Vector2(-433.88513, -32.362717)
+position = Vector2(-421.99362, -12.385019)
 script = ExtResource("12_dg77c")
 FREQ = "112.230"
 metadata/_custom_type_script = "uid://do31iabif15bj"
+
+[node name="DME" type="Node2D" parent="NAVAIDS/GVK" unique_id=706105776]
+script = ExtResource("13_vivmo")
+metadata/_custom_type_script = "uid://jx1bcsd17svs"
 
 [node name="HAW" type="Node2D" parent="NAVAIDS" unique_id=954732251]
 position = Vector2(-393.95132, -59.364464)
@@ -167,11 +183,19 @@ script = ExtResource("12_dg77c")
 FREQ = "115.350"
 metadata/_custom_type_script = "uid://do31iabif15bj"
 
+[node name="DME" type="Node2D" parent="NAVAIDS/SAU" unique_id=121228358]
+script = ExtResource("13_vivmo")
+metadata/_custom_type_script = "uid://jx1bcsd17svs"
+
 [node name="TRN" type="Node2D" parent="NAVAIDS" unique_id=1594949500]
 position = Vector2(-22.148811, 301.4851)
 script = ExtResource("12_dg77c")
 FREQ = "113.100"
 metadata/_custom_type_script = "uid://do31iabif15bj"
+
+[node name="DME" type="Node2D" parent="NAVAIDS/TRN" unique_id=1553332293]
+script = ExtResource("13_vivmo")
+metadata/_custom_type_script = "uid://jx1bcsd17svs"
 
 [node name="RFD" type="Node2D" parent="NAVAIDS" unique_id=221351018]
 position = Vector2(-35.376614, 203.96182)
@@ -179,10 +203,18 @@ script = ExtResource("12_dg77c")
 FREQ = "113.550"
 metadata/_custom_type_script = "uid://do31iabif15bj"
 
+[node name="DME" type="Node2D" parent="NAVAIDS/RFD" unique_id=1316699198]
+script = ExtResource("13_vivmo")
+metadata/_custom_type_script = "uid://jx1bcsd17svs"
+
 [node name="BLA" type="Node2D" parent="NAVAIDS" unique_id=2055665195]
 position = Vector2(-76.06234, 151.12962)
 script = ExtResource("12_dg77c")
 metadata/_custom_type_script = "uid://do31iabif15bj"
+
+[node name="DME" type="Node2D" parent="NAVAIDS/BLA" unique_id=1551245535]
+script = ExtResource("13_vivmo")
+metadata/_custom_type_script = "uid://jx1bcsd17svs"
 
 [node name="MLR" type="Node2D" parent="NAVAIDS" unique_id=130656494]
 position = Vector2(-191.08043, 148.01306)
@@ -190,11 +222,19 @@ script = ExtResource("12_dg77c")
 FREQ = "114.750"
 metadata/_custom_type_script = "uid://do31iabif15bj"
 
+[node name="DME" type="Node2D" parent="NAVAIDS/MLR" unique_id=1703974645]
+script = ExtResource("13_vivmo")
+metadata/_custom_type_script = "uid://jx1bcsd17svs"
+
 [node name="HME" type="Node2D" parent="NAVAIDS" unique_id=1194313586]
 position = Vector2(-74.012764, -319.0151)
 script = ExtResource("12_dg77c")
 FREQ = "112.200"
 metadata/_custom_type_script = "uid://do31iabif15bj"
+
+[node name="DME" type="Node2D" parent="NAVAIDS/HME" unique_id=1798926536]
+script = ExtResource("13_vivmo")
+metadata/_custom_type_script = "uid://jx1bcsd17svs"
 
 [node name="COC" type="Node2D" parent="NAVAIDS" unique_id=1256864538]
 position = Vector2(162.2514, -272.66415)
@@ -214,14 +254,22 @@ metadata/_custom_type_script = "uid://do31iabif15bj"
 [node name="NJF" type="Node2D" parent="NAVAIDS" unique_id=2016372471]
 position = Vector2(465.61737, 3.0206757)
 script = ExtResource("12_dg77c")
-FREQ = "112.450"
+FREQ = "114.700"
 metadata/_custom_type_script = "uid://do31iabif15bj"
+
+[node name="DME" type="Node2D" parent="NAVAIDS/NJF" unique_id=474535915]
+script = ExtResource("13_vivmo")
+metadata/_custom_type_script = "uid://jx1bcsd17svs"
 
 [node name="IZO" type="Node2D" parent="NAVAIDS" unique_id=1729782649]
 position = Vector2(455.5654, 42.1468)
 script = ExtResource("12_dg77c")
-FREQ = "117.350"
+FREQ = "114.800"
 metadata/_custom_type_script = "uid://do31iabif15bj"
+
+[node name="DME" type="Node2D" parent="NAVAIDS/IZO" unique_id=1696365274]
+script = ExtResource("13_vivmo")
+metadata/_custom_type_script = "uid://jx1bcsd17svs"
 
 [node name="DIZ" type="Node2D" parent="NAVAIDS" unique_id=1446229478]
 position = Vector2(495.44897, 47.196976)
@@ -261,6 +309,10 @@ script = ExtResource("12_dg77c")
 FREQ = "117.900"
 metadata/_custom_type_script = "uid://do31iabif15bj"
 
+[node name="DME" type="Node2D" parent="NAVAIDS/PFO" unique_id=1271889704]
+script = ExtResource("13_vivmo")
+metadata/_custom_type_script = "uid://jx1bcsd17svs"
+
 [node name="HUT" type="Node2D" parent="NAVAIDS" unique_id=1129212929]
 position = Vector2(306.64734, 397.27567)
 script = ExtResource("12_dg77c")
@@ -282,6 +334,82 @@ script = ExtResource("12_dg77c")
 FREQ = "115.430"
 metadata/_custom_type_script = "uid://do31iabif15bj"
 
+[node name="DME" type="Node2D" parent="NAVAIDS/PER" unique_id=1578131407]
+script = ExtResource("13_vivmo")
+metadata/_custom_type_script = "uid://jx1bcsd17svs"
+
+[node name="IZOL_28_LOC" type="Node2D" parent="NAVAIDS" unique_id=2133323736]
+position = Vector2(435.10693, 29.49192)
+script = ExtResource("13_w48qg")
+CRS = 286
+FREQ = "123.460"
+metadata/_custom_type_script = "uid://bdo7xtwp0nbbk"
+
+[node name="GS" type="Node2D" parent="NAVAIDS/IZOL_28_LOC" unique_id=1592652033]
+position = Vector2(24.714264, 6.798279)
+script = ExtResource("11_dg77c")
+ELEV = 5
+metadata/_custom_type_script = "uid://ct5q6s88a4vvj"
+
+[node name="IZOL_10_LOC" type="Node2D" parent="NAVAIDS" unique_id=2049539381]
+position = Vector2(461.0214, 36.72196)
+script = ExtResource("13_w48qg")
+CRS = 106
+FREQ = "123.450"
+metadata/_custom_type_script = "uid://bdo7xtwp0nbbk"
+
+[node name="GS" type="Node2D" parent="NAVAIDS/IZOL_10_LOC" unique_id=903800045]
+position = Vector2(-24.029053, -6.69409)
+script = ExtResource("11_dg77c")
+ELEV = 5
+metadata/_custom_type_script = "uid://ct5q6s88a4vvj"
+
+[node name="IPPH_29_LOC" type="Node2D" parent="NAVAIDS" unique_id=762923752]
+position = Vector2(192, -194)
+script = ExtResource("13_w48qg")
+CRS = 266
+FREQ = "110.600"
+metadata/_custom_type_script = "uid://bdo7xtwp0nbbk"
+
+[node name="DME" type="Node2D" parent="NAVAIDS/IPPH_29_LOC" unique_id=753824649]
+script = ExtResource("13_vivmo")
+metadata/_custom_type_script = "uid://jx1bcsd17svs"
+
+[node name="DINER" type="Node2D" parent="NAVAIDS" unique_id=885402033]
+position = Vector2(41.69615, -97.68984)
+script = ExtResource("16_2cqfq")
+metadata/_custom_type_script = "uid://dp6m12d4kbcte"
+
+[node name="PROBE" type="Node2D" parent="NAVAIDS" unique_id=1825085118]
+position = Vector2(-72.84776, -102.6962)
+script = ExtResource("16_2cqfq")
+metadata/_custom_type_script = "uid://dp6m12d4kbcte"
+
+[node name="WELSH" type="Node2D" parent="NAVAIDS" unique_id=364717938]
+position = Vector2(-114.07485, -43.734097)
+script = ExtResource("16_2cqfq")
+metadata/_custom_type_script = "uid://dp6m12d4kbcte"
+
+[node name="WILLG" type="Node2D" parent="NAVAIDS" unique_id=977916262]
+position = Vector2(-236.87541, -42.379784)
+script = ExtResource("16_2cqfq")
+metadata/_custom_type_script = "uid://dp6m12d4kbcte"
+
+[node name="YOUTH" type="Node2D" parent="NAVAIDS" unique_id=139318822]
+position = Vector2(-320.6167, -86.83323)
+script = ExtResource("16_2cqfq")
+metadata/_custom_type_script = "uid://dp6m12d4kbcte"
+
+[node name="UWAIS" type="Node2D" parent="NAVAIDS" unique_id=2141374927]
+position = Vector2(-555.8862, -55.734966)
+script = ExtResource("16_2cqfq")
+metadata/_custom_type_script = "uid://dp6m12d4kbcte"
+
+[node name="ACRES" type="Node2D" parent="NAVAIDS" unique_id=6430885]
+position = Vector2(-504.62393, -106.74146)
+script = ExtResource("16_2cqfq")
+metadata/_custom_type_script = "uid://dp6m12d4kbcte"
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=173828835]
 
 [node name="TextEdit" type="TextEdit" parent="CanvasLayer" unique_id=228184943]
@@ -291,4 +419,29 @@ offset_right = 136.18793
 offset_bottom = 647.9677
 text = "Example-123"
 
+[node name="O2" type="OptionButton" parent="CanvasLayer" unique_id=2116648594]
+offset_left = 955.22644
+offset_top = 38.216995
+offset_right = 1151.2264
+offset_bottom = 74.513
+
+[node name="O1" type="OptionButton" parent="CanvasLayer" unique_id=28502399]
+offset_left = 954.7826
+offset_top = 2.3779297
+offset_right = 1150.7826
+offset_bottom = 38.673935
+
+[node name="ITKO_13_LOC" type="Node2D" parent="." unique_id=667701628]
+position = Vector2(-96.57666, -340.13297)
+script = ExtResource("13_w48qg")
+CRS = 80
+FREQ = "111.900"
+metadata/_custom_type_script = "uid://bdo7xtwp0nbbk"
+
+[node name="DME" type="Node2D" parent="ITKO_13_LOC" unique_id=561179289]
+script = ExtResource("13_vivmo")
+metadata/_custom_type_script = "uid://jx1bcsd17svs"
+
 [connection signal="text_changed" from="CanvasLayer/TextEdit" to="." method="_on_text_edit_text_changed"]
+[connection signal="item_selected" from="CanvasLayer/O2" to="." method="_on_o_2_item_selected"]
+[connection signal="item_selected" from="CanvasLayer/O1" to="." method="_on_o_1_item_selected"]
